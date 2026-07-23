@@ -1,0 +1,151 @@
+/* ---------- Barre de requête SQL ---------- */
+.query-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    font-family: ui-monospace, "SFMono-Regular", "Fira Code", Menlo, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--accent-bg);
+    color: whitesmoke;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder {
+      color: rgba(245, 245, 245, 0.774);
+      font-style: italic;
+    }
+
+    &:hover {
+      border-color: var(--accent-border);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+  }
+
+  .query-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .query-hint {
+      font-size: 12px;
+      color: var(--border);
+      font-family: ui-monospace, monospace;
+    }
+
+    button {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: whitesmoke;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+
+      &:hover {
+        opacity: 0.85;
+      }
+      &:active {
+        transform: scale(0.97);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+/* ---------- Tableau de données (DisplayData) ---------- */
+.data-table-wrapper {
+    width: 100%;
+    max-width: 960px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    th,
+    td {
+        text-align: left;
+        padding: 8px 14px;
+        white-space: nowrap;
+    }
+
+    thead {
+        background: var(--accent-bg);
+
+        th {
+            font-weight: 600;
+            color: var(--text-h);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+        }
+    }
+
+    tbody tr {
+        border-bottom: 1px solid var(--border);
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background: var(--accent-bg);
+        }
+    }
+
+    td {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        color: var(--text-h);
+    }
+}
+
+/* ---------- Section graphiques ---------- */
+#charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+    }
+
+    .chart-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+
+        h3 {
+            margin: 0 0 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-h);
+        }
+    }
+}
